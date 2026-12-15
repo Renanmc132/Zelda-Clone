@@ -6,7 +6,8 @@ import java.awt.image.BufferedImage;
 public class Entity {
 
     private BufferedImage sprite;
-    private int x,y,width,height;
+    protected int width,height;
+    protected double x,y;
 
     public Entity(int x, int y, int width, int height, BufferedImage sprite) {
         this.x = x;
@@ -16,12 +17,20 @@ public class Entity {
         this.sprite = sprite;
     }
 
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+
     public int getX() {
-        return this.x;
+        return (int)this.x;
     }
 
     public int getY() {
-        return this.y;
+        return (int)this.y;
     }
 
     public int getWidth() {

@@ -6,26 +6,31 @@ import br.com.renanmc132.graficos.Spritesheet;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Game extends Canvas implements Runnable {
+public class Game extends Canvas implements Runnable, KeyListener {
 
     public static JFrame frame;
     private Thread thread;
     private boolean isRunning = true;
     private final int WIDTH = 240;
     private final int HEIGHT = 160;
-    private final int SCALE = 1;
+    private final int SCALE = 3;
 
     public BufferedImage image;
 
     public List<Entity> entities;
     public Spritesheet spritesheet;
 
+    private Player player;
+
     public Game(){
+        addKeyListener(this);
         setPreferredSize(new Dimension(WIDTH*SCALE,HEIGHT*SCALE));
         initFrame();
 
@@ -33,7 +38,7 @@ public class Game extends Canvas implements Runnable {
         entities = new ArrayList<Entity>();
         spritesheet = new Spritesheet("/spritesheet.png");
 
-        Player player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
+        player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
         entities.add(player);
     }
 
@@ -85,14 +90,16 @@ public class Game extends Canvas implements Runnable {
         g.setColor(new Color(67,67,67));
         g.fillRect(0,0,WIDTH,HEIGHT);
 
-        g.dispose();
-        g = bs.getDrawGraphics();
-        g.drawImage(image,0,0,WIDTH*SCALE,HEIGHT*SCALE,null);
-
         for (int i = 0; i < entities.size(); i++) {
             Entity e = entities.get(i);
             e.render(g);
         }
+
+        g.dispose();
+        g = bs.getDrawGraphics();
+        g.drawImage(image,0,0,WIDTH*SCALE,HEIGHT*SCALE,null);
+
+
 
         bs.show();
     }
@@ -125,5 +132,37 @@ public class Game extends Canvas implements Runnable {
 
         }
         stop();
+    }
+
+    public void keyTyped(KeyEvent e) {
+
+    }
+
+    public void keyPressed(KeyEvent e) {
+        if(e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
+            player.right = true;
+        }else if(e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT){
+            player.left = true;
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP){
+            player.up = true;
+        }else if(e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN){
+            player.down = true;
+        }
+    }
+
+    public void keyReleased(KeyEvent e) {
+        if(e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
+            player.right = false;
+        }else if(e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT){
+            player.left = false;
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP){
+            player.up = false;
+        }else if(e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN){
+            player.down = false;
+        }
     }
 }
