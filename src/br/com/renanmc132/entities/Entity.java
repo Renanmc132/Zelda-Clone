@@ -1,9 +1,16 @@
 package br.com.renanmc132.entities;
 
+import br.com.renanmc132.main.Game;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
 public class Entity {
+
+    public static BufferedImage CHIMICHANGAS = Game.spritesheet.getSprite(4*16,0,16,16);
+    public static BufferedImage DEAGLE_XIX = Game.spritesheet.getSprite(5*16,0,16,16);
+    public static BufferedImage AMMO = Game.spritesheet.getSprite(4*16,16,16,16);
+    public static BufferedImage HUMAN_TORCH = Game.spritesheet.getSprite(5*16,16,16,16);
 
     private BufferedImage sprite;
     protected int width,height;

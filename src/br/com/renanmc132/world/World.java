@@ -1,5 +1,8 @@
 package br.com.renanmc132.world;
 
+import br.com.renanmc132.entities.*;
+import br.com.renanmc132.main.Game;
+
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -23,6 +26,10 @@ public class World {
                 for (int yy = 0; yy < map.getHeight(); yy++) {
                     int pixelAtual = pixels[xx + (yy * map.getWidth())];
 
+                    //Sempre vai ser Floor
+                    tiles[xx + (yy * WIDTH)] = new FloorTile(Tile.TILE_FLOOR,xx*16,yy*16);
+
+                    //Aqui valida
                     if(pixelAtual == 0xFF000000){
                         //Chão
                         tiles[xx + (yy * WIDTH)] = new FloorTile(Tile.TILE_FLOOR,xx*16,yy*16);
@@ -31,10 +38,20 @@ public class World {
                         tiles[xx + (yy * WIDTH)] = new WallTile(Tile.TILE_WALL,xx*16,yy*16);
                     }else if(pixelAtual == 0xFF5B6EE1){
                         //Player
-                        tiles[xx + (yy * WIDTH)] = new FloorTile(Tile.TILE_WALL,xx*16,yy*16);
-                    }else{
-                        //Chão
-                        tiles[xx + (yy * WIDTH)] = new FloorTile(Tile.TILE_FLOOR,xx*16,yy*16);
+                        Game.player.setX(xx*16);
+                        Game.player.setY(yy*16);
+                    }else if(pixelAtual == 0xFFAC3232){
+                        //Human Torch
+                        Game.entities.add(new Enemy(xx*16,yy*16,16,16,Entity.HUMAN_TORCH));
+                    }else if(pixelAtual == 0xFFD77BBA){
+                        //CHIMICHANGASSSS
+                        Game.entities.add(new Chimichangas(xx*16,yy*16,16,16,Entity.CHIMICHANGAS));
+                    }else if(pixelAtual == 0xFFDF7126){
+                        //DEAGE XIX
+                        Game.entities.add(new Deagle_XIX(xx*16,yy*16,16,16,Entity.DEAGLE_XIX));
+                    }else if(pixelAtual == 0xFFFBF236){
+                        //AMMO
+                        Game.entities.add(new Ammo(xx*16,yy*16,16,16,Entity.AMMO));
                     }
                 }
             }

@@ -6,7 +6,7 @@ Player: #5B6EE1 #0xFF5B6EE1
 
 Enemies: #AC3232 #0xFFAC3232
 
-Medkit: #5b6ee1 #0xFF5B6EE1
+Medkit: #d77bba #0xFFD77BBA
 
 Ammo: #fbf236 #0xFFFBF236
 
