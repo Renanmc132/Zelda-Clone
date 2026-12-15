@@ -3,6 +3,7 @@ package br.com.renanmc132.main;
 import br.com.renanmc132.entities.Entity;
 import br.com.renanmc132.entities.Player;
 import br.com.renanmc132.graficos.Spritesheet;
+import br.com.renanmc132.world.World;
 
 import javax.swing.*;
 import java.awt.*;
@@ -27,19 +28,23 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public List<Entity> entities;
     public static Spritesheet spritesheet;
 
+    public static World world;
+
     private Player player;
 
     public Game(){
         addKeyListener(this);
         setPreferredSize(new Dimension(WIDTH*SCALE,HEIGHT*SCALE));
         initFrame();
-
+        world = new World("/map.png");
         image = new BufferedImage(WIDTH,HEIGHT,BufferedImage.TYPE_INT_RGB);
         entities = new ArrayList<Entity>();
         spritesheet = new Spritesheet("/spritesheet.png");
 
+
         player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
         entities.add(player);
+
     }
 
     public void initFrame(){

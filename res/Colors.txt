@@ -1,13 +1,13 @@
-Floor: #000000
+Floor: #000000 #0xFF000000
 
-Walls: #FFFFFF
+Walls: #FFFFFF #0xFFFFFFFF
 
-Player: #5b6ee1
+Player: #5B6EE1 #0xFF5B6EE1
 
-Enemies: #ac3232
+Enemies: #AC3232 #0xFFAC3232
 
-Medkit: #5b6ee1
+Medkit: #5b6ee1 #0xFF5B6EE1
 
-Ammo: #fbf236
+Ammo: #fbf236 #0xFFFBF236
 
-Gun: #df7126
+Gun: #df7126 #0xFFDF7126
