@@ -36,11 +36,11 @@ public class Game extends Canvas implements Runnable, KeyListener {
         addKeyListener(this);
         setPreferredSize(new Dimension(WIDTH*SCALE,HEIGHT*SCALE));
         initFrame();
-        world = new World("/map.png");
+
         image = new BufferedImage(WIDTH,HEIGHT,BufferedImage.TYPE_INT_RGB);
         entities = new ArrayList<Entity>();
         spritesheet = new Spritesheet("/spritesheet.png");
-
+        world = new World("/map.png");
 
         player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
         entities.add(player);
@@ -94,7 +94,8 @@ public class Game extends Canvas implements Runnable, KeyListener {
         Graphics g = image.getGraphics();
         g.setColor(new Color(67,67,67));
         g.fillRect(0,0,WIDTH,HEIGHT);
-
+        //Renderização Começa aqui
+        world.render(g);
         for (int i = 0; i < entities.size(); i++) {
             Entity e = entities.get(i);
             e.render(g);
