@@ -1,6 +1,7 @@
 package br.com.renanmc132.entities;
 
 import br.com.renanmc132.main.Game;
+import br.com.renanmc132.world.Camera;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -71,17 +72,21 @@ public class Player extends Entity{
             }
         }
 
+        Camera.x = this.getX() - (Game.WIDTH/2);
+        Camera.y = this.getY() - (Game.HEIGHT/2);
+
+
     }
 
     public void render(Graphics g){
         if(dir == right_dir) {
-            g.drawImage(rightPlayer[index], this.getX(), this.getY(), null);
+            g.drawImage(rightPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
         }else if(dir == left_dir) {
-            g.drawImage(leftPlayer[index], this.getX(), this.getY(), null);
+            g.drawImage(leftPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
         }else if(dir == up_dir) {
-            g.drawImage(upPlayer[index], this.getX(), this.getY(), null);
+            g.drawImage(upPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
         }else if(dir == down_dir) {
-            g.drawImage(downPlayer[index], this.getX(), this.getY(), null);
+            g.drawImage(downPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
         }
     }
 
