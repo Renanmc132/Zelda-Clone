@@ -2,6 +2,7 @@ package br.com.renanmc132.entities;
 
 import br.com.renanmc132.main.Game;
 import br.com.renanmc132.world.Camera;
+import br.com.renanmc132.world.World;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -72,8 +73,8 @@ public class Player extends Entity{
             }
         }
 
-        Camera.x = this.getX() - (Game.WIDTH/2);
-        Camera.y = this.getY() - (Game.HEIGHT/2);
+        Camera.x = Camera.clamp(this.getX() - (Game.WIDTH/2), 0, World.WIDTH*16 - Game.WIDTH);
+        Camera.y = Camera.clamp(this.getY() - (Game.HEIGHT/2), 0, World.HEIGHT*16 - Game.HEIGHT);
 
 
     }

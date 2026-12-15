@@ -61,8 +61,18 @@ public class World {
     }
 
     public void render(Graphics g){
-        for (int xx = 0; xx < WIDTH; xx++) {
-            for (int yy = 0; yy < HEIGHT; yy++) {
+        //O 16 é por causa dos Tiles
+
+        int xStart = Camera.x >> 4;
+        int yStart = Camera.y >> 4;
+
+        int xFinal = xStart + (Game.WIDTH >> 4);
+        int yFinal = yStart + (Game.HEIGHT >> 4);
+
+        for (int xx = xStart; xx <= xFinal; xx++) {
+            for (int yy = yStart; yy <= yFinal; yy++) {
+                if(xx < 0 || yy < 0 || xx >= WIDTH || yy >= HEIGHT)
+                    continue;
                 Tile tile = tiles[xx + (yy * WIDTH)];
                 tile.render(g);
             }
