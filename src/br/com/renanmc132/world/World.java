@@ -10,8 +10,9 @@ import java.io.IOException;
 
 public class World {
 
-    private Tile[] tiles;
+    public static Tile[] tiles;
     public static int WIDTH,HEIGHT;
+    public static final int tileSize = 16;
 
     public World(String path){
         try {
@@ -59,6 +60,27 @@ public class World {
             throw new RuntimeException(e);
         }
     }
+
+    public static boolean isFree(int xNext, int yNext){
+
+        int x1 = xNext / tileSize;
+        int y1 = yNext / tileSize;
+
+        int x2 = (xNext+tileSize-1) / tileSize;
+        int y2 = yNext / tileSize;
+
+        int x3 = xNext / tileSize;
+        int y3 = (yNext+tileSize-1) / tileSize;
+
+        int x4 = (xNext+tileSize-1) / tileSize;
+        int y4 = (yNext+tileSize-1) / tileSize;
+
+        return !((tiles[x1 + (y1 * World.WIDTH)] instanceof WallTile) ||
+                (tiles[x2 + (y2 * World.WIDTH)] instanceof WallTile) ||
+                (tiles[x3 + (y3 * World.WIDTH)] instanceof WallTile) ||
+                (tiles[x4 + (y4 * World.WIDTH)] instanceof WallTile));
+    }
+
 
     public void render(Graphics g){
         //O 16 é por causa dos Tiles

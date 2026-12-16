@@ -43,21 +43,21 @@ public class Player extends Entity{
 
     public void tick(){
         moved = false;
-        if(right){
+        if(right && World.isFree((int)(x+speed) ,this.getY())){
             moved = true;
             x += speed;
             dir = right_dir;
-        }else if(left){
+        }else if(left && World.isFree((int)(x-speed) ,this.getY())){
             moved = true;
             x -= speed;
             dir = left_dir;
         }
 
-        if(up){
+        if(up && World.isFree(this.getX() ,(int) (y-speed))){
             moved = true;
             y -= speed;
             dir = up_dir;
-        }else if(down){
+        }else if(down && World.isFree(this.getX() ,(int) (y+speed))){
             moved = true;
             y += speed;
             dir = down_dir;
@@ -77,6 +77,15 @@ public class Player extends Entity{
         Camera.y = Camera.clamp(this.getY() - (Game.HEIGHT/2), 0, World.HEIGHT*16 - Game.HEIGHT);
 
 
+    }
+
+    public boolean isColliding(){
+
+
+
+
+
+        return false;
     }
 
     public void render(Graphics g){
