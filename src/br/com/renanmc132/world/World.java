@@ -43,7 +43,9 @@ public class World {
                         Game.player.setY(yy*16);
                     }else if(pixelAtual == 0xFFAC3232){
                         //Human Torch
-                        Game.entities.add(new Enemy(xx*16,yy*16,16,16,Entity.HUMAN_TORCH));
+                        Enemy en = new Enemy(xx*16,yy*16,16,16,Entity.HUMAN_TORCH);
+                        Game.entities.add(en);
+                        Game.enemies.add(en);
                     }else if(pixelAtual == 0xFFD77BBA){
                         //CHIMICHANGASSSS
                         Game.entities.add(new Chimichangas(xx*16,yy*16,16,16,Entity.CHIMICHANGAS));
